@@ -68,12 +68,12 @@ jobs:
 
       - name: Notify GitLeaks updated
         if: success() && steps.changes.outputs.updated == 'true'
-        run: pnpm ga:notify success "[@b12k/gitleaks] GitLeaks updated."
+        run: pnpm ga:notify success "[@${GITHUB_REPOSITORY}] GitLeaks updated."
 
       - name: Notify GitLeaks not changed
         if: success() && steps.changes.outputs.updated == 'false'
-        run: pnpm ga:notify info "[@b12k/gitleaks] GitLeaks not changed."
+        run: pnpm ga:notify info "[@${GITHUB_REPOSITORY}] GitLeaks not changed."
 
       - name: Notify GitLeaks update failed
         if: failure()
-        run: 'pnpm ga:notify error "[@b12k/gitleaks] GitLeaks update failed. Logs: $RUN_URL"'
+        run: 'pnpm ga:notify error "[@${GITHUB_REPOSITORY}] GitLeaks update failed. Logs: $RUN_URL"'
