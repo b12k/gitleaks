@@ -5,6 +5,9 @@ on:
     - cron: '23 8 * * *'
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 concurrency:
   group: update-gitleaks
   cancel-in-progress: false
@@ -46,6 +49,8 @@ jobs:
         run: git remote set-url origin git@github.com:${{ github.repository }}.git
 
       - name: Update
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: pnpm ga:update-gitleaks
 
       - name: Check changes
